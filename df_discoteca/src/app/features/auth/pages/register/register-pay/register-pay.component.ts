@@ -76,10 +76,7 @@ export class RegisterPayComponent {
 
     const dto: CrearDiscotecaDTO = {
       ...info,
-      numeroTarjeta: this.numeroTarjeta.replace(/\s/g, ''),
-      titular: this.titular.trim(),
-      fechaExpiracion: this.fechaExpiracion.trim(),
-      cvv: this.cvv.trim()
+      
     };
 
     this.discotecaService.crearDiscoteca(dto).subscribe({

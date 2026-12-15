@@ -8,9 +8,5 @@ export interface CrearDiscotecaDTO {
   contrasena: string;
   pais: string;
   ciudad: string;
-  numeroTarjeta: string;
-  titular: string;
-  fechaExpiracion: string;
-  cvv: string;
 
 }
