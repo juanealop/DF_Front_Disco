@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/pages/login/login.component';
 import { RegisterInfoComponent } from './features/auth/pages/register/register-info/register-info.component';
-import { RegisterPayComponent } from './features/auth/pages/register/register-pay/register-pay.component';
 import { MenuPrincipalComponent } from './features/discoteca/pages/menu-principal/menu-principal.component';
 import { CrearSedeComponent } from './features/sedes/pages/crear-sede/crear-sede.component';
 import { VerSedeComponent } from './features/sedes/pages/ver-sede/ver-sede.component';
@@ -26,10 +25,6 @@ export const routes: Routes = [
       {
         path: 'info',
         component: RegisterInfoComponent
-      },
-      {
-        path: 'pay',
-        component: RegisterPayComponent
       }
     ]
   },

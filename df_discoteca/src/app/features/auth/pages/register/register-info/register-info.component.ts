@@ -2,7 +2,9 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
-import { RegistroDiscotecaStateService } from '../registro-discoteca-state.service';
+import { CrearDiscotecaDTO } from '../../../../../core/dtos/discoteca/discoteca-create.dto';
+import { Discoteca } from '../../../../../core/models/discoteca.model';
+import { DiscotecaService } from '../../../../../core/services/discoteca/discoteca.service';
 import { ButtonComponent } from '../../../../../shared/components/button/button.component';
 import { TextfieldComponent } from '../../../../../shared/components/textfield/textfield.component';
 
@@ -17,7 +19,7 @@ export class RegisterInfoComponent {
 
   // ============================================================
   // DATOS DEL FORMULARIO
-  // (Todo el CrearDiscotecaDTO excepto la información de pago)
+  // (Todo el CrearDiscotecaDTO)
   // ============================================================
 
   nombre: string = '';
@@ -44,18 +46,35 @@ export class RegisterInfoComponent {
 
   readonly ciudades: string[] = ['Bogotá'];
 
+  // ============================================================
+  // ESTADO DEL REGISTRO
+  // ============================================================
+
+  cargando: boolean = false;
+
+  error: string = '';
+
+  discotecaRegistrada: Discoteca | null = null;
+
   constructor(
     private readonly router: Router,
-    private readonly state: RegistroDiscotecaStateService
+    private readonly discotecaService: DiscotecaService
   ) {}
 
   // ============================================================
-  // CONTINUAR AL PASO DE PAGO
+  // REGISTRAR DISCO TECA
   // ============================================================
 
-  continuar(): void {
+  registrar(): void {
 
-    this.state.guardarInfo({
+    if (this.cargando) {
+      return;
+    }
+
+    this.cargando = true;
+    this.error = '';
+
+    const dto: CrearDiscotecaDTO = {
       nombre: this.nombre.trim(),
       descripcion: this.descripcion.trim(),
       telefono: this.telefono.trim(),
@@ -64,13 +83,23 @@ export class RegisterInfoComponent {
       contrasena: this.contrasena,
       pais: this.pais.trim(),
       ciudad: this.ciudad.trim()
-    });
+    };
 
-    void this.router.navigate(['/register/pay']);
+    this.discotecaService.crearDiscoteca(dto).subscribe({
+      next: (discoteca) => {
+        this.cargando = false;
+        this.discotecaRegistrada = discoteca;
+      },
+      error: (err: unknown) => {
+        console.error(err);
+        this.cargando = false;
+        this.error = 'No se pudo completar el registro. Verifica los datos e inténtalo de nuevo.';
+      }
+    });
   }
 
   // ============================================================
-  // VOLVER AL LOGIN
+  // NAVEGACIÓN
   // ============================================================
 
   irAlLogin(): void {
