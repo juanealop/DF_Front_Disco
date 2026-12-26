@@ -28,8 +28,29 @@
 
       </header>
 
+      <!-- REGISTRO EXITOSO -->
+      @if (discotecaRegistrada) {
+
+        <div class="register-success">
+
+          <h3>¡Registro exitoso!</h3>
+
+          <p>
+            Tu discoteca <strong>{{ discotecaRegistrada.nombre }}</strong>
+            ya está registrada en DF Partners.
+          </p>
+
+          <app-button
+            text="Iniciar sesión"
+            (clicked)="irAlLogin()"
+          />
+
+        </div>
+
+      } @else {
+
       <!-- FORMULARIO -->
-      <form (ngSubmit)="continuar()">
+      <form (ngSubmit)="registrar()">
 
         <div class="register-fields">
 
@@ -150,17 +171,27 @@
 
         </div>
 
+        <!-- ERROR -->
+        @if (error) {
+          <div class="register-error">
+            {{ error }}
+          </div>
+        }
+
         <!-- ACCIONES -->
         <div class="register-actions">
 
           <app-button
             type="submit"
-            text="Continuar al pago"
+            text="Crear cuenta"
+            [loading]="cargando"
           />
 
         </div>
 
       </form>
+
+      }
 
       <!-- LOGIN -->
       <div class="register-redirect">
